@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>코코넛 서바이벌</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     시작 화면
+══════════════════════════════════════════ -->
+<div id="screen-start" class="screen active">
+  <div class="start-inner">
+
+    <div class="start-logo-wrap">
+      <span class="start-icon">🥥</span>
+      <h1 class="start-title">코코넛 서바이벌</h1>
+      <p class="start-sub">무인도에서 살아남아라</p>
+    </div>
+
+    <div class="start-deco">🏖️&thinsp;🌴&thinsp;🌊&thinsp;🌴&thinsp;🏖️</div>
+
+    <div class="start-btns">
+      <button class="btn-start-main" id="btn-start">▶&ensp;생존 시작</button>
+      <div class="start-row">
+        <button class="btn-start-sub" id="btn-start-ranking">🏆&ensp;랭킹</button>
+        <button class="btn-start-sub" id="btn-start-setting">⚙️&ensp;설정</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     닉네임 입력 화면
+══════════════════════════════════════════ -->
+<div id="screen-nickname" class="screen">
+  <div class="nick-inner">
+    <div class="nick-icon">🧍</div>
+    <h2 class="nick-title">생존자 이름</h2>
+    <p class="nick-desc">무인도에서 불릴 이름을 입력하세요</p>
+    <input
+      id="nick-input"
+      class="nick-input"
+      type="text"
+      maxlength="10"
+      placeholder="생존자"
+      autocomplete="off"
+    >
+    <button class="btn-start-main" id="btn-nick-ok">생존 시작!</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     메인 게임 화면 (슬롯 v10 렌더링 대상)
+══════════════════════════════════════════ -->
+<div id="screen-game" class="screen">
+  <div id="app"></div><!-- slot.js가 내부 HTML 생성 -->
+</div>
+
+<!-- ══════════════════════════════════════════
+     서브 화면 (가방/캐릭터/강화/도감/랭킹/설정)
+══════════════════════════════════════════ -->
+<div id="screen-sub" class="screen">
+  <div class="sub-bar">
+    <button id="btn-back" class="btn-back">‹ 돌아가기</button>
+    <h2 id="sub-title"></h2>
+  </div>
+  <div id="sub-content"></div>
+</div>
+
+<!-- 화면 전환 오버레이 -->
+<div id="fade-overlay"></div>
+
+<!-- JS 로드 순서: constants → state → slot → main -->
+<script src="js/constants.js"></script>
+<script src="js/state.js"></script>
+<script src="js/equipment.js"></script>
+<script src="js/enhance.js"></script>
+<script src="js/codex.js"></script>
+<script src="js/minigame-fishing.js"></script>
+<script src="js/minigame-pvp.js"></script>
+<script src="js/minigame-jackpot.js"></script>
+<script src="js/minigame-boss.js"></script>
+<script src="js/minigame-race.js"></script>
+<script src="js/minigame-cave.js"></script>
+<script src="js/slot.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
